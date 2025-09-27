@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "buildCommand": "pnpm build:frontend",
+  "outputDirectory": "apps/mail/build/client",
+  "framework": null,
+  "installCommand": "pnpm install",
+  "devCommand": "pnpm dev",
+  "regions": ["iad1"],
+  "functions": {
+    "apps/mail/build/server/index.js": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "routes": [
+    {
+      "src": "/assets/(.*)",
+      "headers": {
+        "Cache-Control": "public, immutable, max-age=31536000"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_PUBLIC_APP_URL": "@vite_public_app_url",
+    "VITE_PUBLIC_BACKEND_URL": "@vite_public_backend_url",
+    "DATABASE_URL": "@database_url",
+    "BETTER_AUTH_SECRET": "@better_auth_secret",
+    "BETTER_AUTH_URL": "@better_auth_url",
+    "COOKIE_DOMAIN": "@cookie_domain",
+    "GOOGLE_CLIENT_ID": "@google_client_id",
+    "GOOGLE_CLIENT_SECRET": "@google_client_secret",
+    "REDIS_URL": "@redis_url",
+    "REDIS_TOKEN": "@redis_token",
+    "RESEND_API_KEY": "@resend_api_key",
+    "OPENAI_API_KEY": "@openai_api_key",
+    "PERPLEXITY_API_KEY": "@perplexity_api_key",
+    "OPENAI_MODEL": "@openai_model",
+    "OPENAI_MINI_MODEL": "@openai_mini_model",
+    "AI_SYSTEM_PROMPT": "You are Zero, an AI email assistant for Base44 AI services and New Story Schools. Help compose professional emails for AI consultation, services, and educational communication.",
+    "NODE_ENV": "production",
+    "EMAIL": "jessicalee.tingley@newstoryschools.com",
+    "BASE44_WEBHOOK_SECRET": "@base44_webhook_secret",
+    "BASE44_CORS_ORIGIN": "https://base44.ai",
+    "BASE44_API_MODE": "true"
+  }
+}
